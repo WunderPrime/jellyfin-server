@@ -1,0 +1,8 @@
+# Secrets, médias et données locales : ne jamais publier
+.env
+*.env
+!.env.example
+media/
+backups/
+*.log
+.DS_Store

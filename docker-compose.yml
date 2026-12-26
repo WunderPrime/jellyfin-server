@@ -1,0 +1,23 @@
+# Jellyfin sur Docker Desktop (Windows).
+# Tiré de https://github.com/Wh1rr/ultimate-jellyfin-stack (licence MIT) et adapté.
+# - la configuration reste dans un volume Docker, plus sûr pour la base SQLite
+# - les vidéos sont dans MEDIA_DIR, sous-dossiers films et series
+# - pas de GPU sous Docker Desktop : la conversion se fait au processeur
+services:
+  jellyfin:
+    image: lscr.io/linuxserver/jellyfin:latest
+    container_name: jellyfin
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=${TZ}
+      - JELLYFIN_PublishedServerUrl=${JELLYFIN_URL}
+    ports:
+      - 8096:8096
+    volumes:
+      - jellyfin-config:/config
+      - ${MEDIA_DIR}:/media
+    restart: unless-stopped
+
+volumes:
+  jellyfin-config:
